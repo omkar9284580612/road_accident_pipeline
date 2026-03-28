@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Accident Severity Predictor</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>🚗 Accident Severity Predictor</h1>
+
+    <form id="predictionForm" class="form-grid">
+
+    <!-- Row 1 -->
+    <input type="text" id="Day_of_week" placeholder="Day_of_week : Thursday" value="Thursday">
+    <input type="text" id="Age_band_of_driver" placeholder="Age_band_of_driver : 31-50" value="31-50">
+    <input type="text" id="Sex_of_driver" placeholder="Sex_of_driver : Male" value="Male">
+    <input type="text" id="Educational_level" placeholder="Educational_level : Junior high school" value="Junior high school">
+    <input type="text" id="Vehicle_driver_relation" placeholder="Vehicle_driver_relation : Owner" value="Owner">
+    <input type="text" id="Driving_experience" placeholder="Driving_experience : 5 years" value="">
+
+    <!-- Row 2 -->
+    <input type="text" id="Type_of_vehicle" placeholder="Type_of_vehicle : Long lorry" value="Long lorry">
+    <input type="text" id="Owner_of_vehicle" placeholder="Owner_of_vehicle : Owner" value="Owner">
+    <input type="text" id="Service_year_of_vehicle" placeholder="Service_year_of_vehicle : Unknown" value="Unknown">
+    <input type="text" id="Defect_of_vehicle" placeholder="Defect_of_vehicle : None" value="">
+    <input type="text" id="Area_accident_occured" placeholder="Area_accident_occured : Other" value="Other">
+    <input type="text" id="Lanes_or_Medians" placeholder="Lanes_or_Medians : Two-way road" value="Two-way road">
+
+    <!-- Row 3 -->
+    <input type="text" id="Road_allignment" placeholder="Road_allignment : Flat terrain" value="Flat terrain">
+    <input type="text" id="Types_of_Junction" placeholder="Types_of_Junction : T-junction" value="">
+    <input type="text" id="Road_surface_type" placeholder="Road_surface_type : Asphalt" value="">
+    <input type="text" id="Road_surface_conditions" placeholder="Road_surface_conditions : Dry" value="Dry">
+    <input type="text" id="Light_conditions" placeholder="Light_conditions : Daylight" value="Daylight">
+    <input type="text" id="Weather_conditions" placeholder="Weather_conditions : Normal" value="Normal">
+
+    <!-- Row 4 -->
+    <input type="text" id="Type_of_collision" placeholder="Type_of_collision : Collision with animals" value="Collision with animals">
+    <input type="number" id="Number_of_vehicles_involved" placeholder="Number_of_vehicles_involved : 2" value="2">
+    <input type="number" id="Number_of_casualties" placeholder="Number_of_casualties : 1" value="1">
+    <input type="text" id="Vehicle_movement" placeholder="Vehicle_movement : Going straight" value="Going straight">
+    <input type="text" id="Casualty_class" placeholder="Casualty_class : Driver or rider" value="Driver or rider">
+    <input type="text" id="Sex_of_casualty" placeholder="Sex_of_casualty : Male" value="Male">
+
+    <!-- Row 5 -->
+    <input type="text" id="Age_band_of_casualty" placeholder="Age_band_of_casualty : 18-30" value="18-30">
+    <input type="number" id="Casualty_severity" placeholder="Casualty_severity : 3" value="3">
+    <input type="text" id="Work_of_casualty" placeholder="Work_of_casualty : Driver" value="Driver">
+    <input type="text" id="Fitness_of_casualty" placeholder="Fitness_of_casualty : Normal" value="Normal">
+    <input type="text" id="Pedestrian_movement" placeholder="Pedestrian_movement : Not a Pedestrian" value="Not a Pedestrian">
+    <input type="text" id="Cause_of_accident" placeholder="Cause_of_accident : Lane change" value="Lane change">
+
+    <!-- Row 6 -->
+    <input type="number" id="Hour_of_Day" placeholder="Hour_of_Day : 12" value="12">
+    <button type="submit">🚀 Predict</button>
+</form>
+
+    <div id="result"></div>
+</div>
+
+<script>
+document.getElementById("predictionForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    const data = {};
+    Array.from(this.elements).forEach(el => {
+        if(el.id) data[el.id] = el.type === "number" ? parseInt(el.value) : (el.value || null);
+    });
+
+    fetch("http://127.0.0.1:5000/predict", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify(data)
+    })
+    .then(res => res.json())
+    .then(result => {
+        document.getElementById("result").innerText = "Prediction: " + result.prediction;
+    });
+});
+</script>
+
+</body>
+</html>
